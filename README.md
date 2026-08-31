@@ -1,131 +1,181 @@
-# idea-journal
-Jurnal ide sederhana dan elegan untuk mencatat, mengelola, mencari, dan melacak ide proyek Game, Website, dan berbagai proyek lainnya.
-
 # 縁 Idea Journal
 
-> **A simple, elegant, and privacy-friendly journal for capturing and managing project ideas.**
+> **Jurnal sederhana untuk mencatat, mengelola, dan mengeksekusi ide proyek.**
 
-**縁 Idea Journal** is a lightweight single-file web application designed to help you collect, organize, search, track, and manage ideas for **games, websites, and other projects**.
+**縁 Idea Journal** adalah aplikasi web sederhana untuk mencatat dan mengelola berbagai ide proyek, khususnya **Game, Website, dan proyek lainnya**.
 
-The application runs directly in your browser and stores your data locally using **LocalStorage**, so there is no backend or database required.
+Aplikasi dibuat dalam **satu file HTML** yang sudah mencakup HTML, CSS, dan JavaScript. Data ide disimpan secara otomatis di browser menggunakan **LocalStorage**, sehingga tidak membutuhkan database atau server.
 
 ---
 
-## ✨ Features
+## ✨ Fitur
 
-### 📝 Idea Management
+### 📝 Manajemen Ide
 
-* ➕ Add new ideas
-* ✏️ Edit existing ideas
-* 🗑️ Delete ideas
-* ✅ Mark ideas as completed
-* 🏷️ Add multiple tags
-* 📂 Categorize ideas:
+* ➕ Menambahkan ide baru
+* ✏️ Mengedit ide
+* 🗑️ Menghapus ide
+* ✅ Menandai ide sebagai selesai
+* 🏷️ Menambahkan tag
+* 📂 Mengelompokkan ide berdasarkan tipe:
 
   * Game
   * Website
-  * Other
-* 📅 Automatically record creation dates
+  * Lainnya
+* 📅 Menampilkan tanggal pembuatan ide
 
-### 🔎 Search & Organization
+### 🔎 Pencarian dan Filter
 
-* 🔍 Search ideas by title or description
-* 🎮 Filter by project type
-* 📌 Filter by completion status
-* 🏷️ Filter by tag
-* ↕️ Sort ideas by:
+Tersedia fitur untuk menemukan ide dengan lebih cepat:
 
-  * Newest
-  * Oldest
-  * Title A-Z
-  * Title Z-A
+* 🔍 Pencarian berdasarkan judul atau deskripsi
+* 🎮 Filter berdasarkan tipe proyek
+* ✅ Filter berdasarkan status
+* 🏷️ Filter berdasarkan tag
+* ↕️ Pengurutan berdasarkan:
+
+  * Terbaru
+  * Terlama
+  * Judul A-Z
+  * Judul Z-A
   * Status
-* 📄 Pagination for large collections
-
-### 📊 Progress Overview
-
-The dashboard displays:
-
-* Total ideas
-* Completed ideas
-* Uncompleted ideas
-* Overall completion percentage
-
-### 💾 Data Management
-
-* 💾 Automatic LocalStorage saving
-* ⬇️ Backup ideas as JSON
-* ⬆️ Restore ideas from JSON backup
-* 🗑️ Reset all data
-* 📊 Export ideas to Excel
-
-### 🖨️ Printing & PDF
-
-The application includes a print-friendly layout that allows your idea collection to be printed or saved as a PDF using the browser's built-in print dialog.
-
-### 🌙 Theme
-
-* ☀️ Light mode
-* 🌙 Dark mode
-* Theme preference is saved locally
-
-### 🌸 Interactive UI
-
-Completing an idea triggers a small visual celebration with:
-
-* Japanese-style **hanko completion stamp**
-* Sakura petal animation
-* Toast notification
-
-The interface uses Japanese-inspired typography and visual elements.
+* 📄 Pagination untuk menampilkan banyak ide
 
 ---
 
-## 🛠️ Technologies
+## 📊 Statistik
 
-Built with:
+Dashboard menampilkan ringkasan perkembangan ide:
+
+* 💡 Total ide
+* ✅ Jumlah ide yang selesai
+* ⏳ Jumlah ide yang belum selesai
+* 📈 Persentase ide yang sudah selesai
+
+Dengan begitu, pengguna dapat melihat perkembangan koleksi ide secara cepat.
+
+---
+
+## 💾 Backup dan Restore
+
+### Backup
+
+Data ide dapat dicadangkan ke dalam file **JSON**.
+
+Contoh nama file:
+
+```text
+backup-idea-journal-2026-08-31.json
+```
+
+Backup berisi data ide, pengaturan tema, dan waktu ekspor.
+
+### Restore
+
+File JSON hasil backup dapat digunakan untuk mengembalikan data ide ke aplikasi.
+
+> ⚠️ Restore akan mengganti data ide yang sedang tersimpan dengan data dari file backup.
+
+---
+
+## 📊 Export Excel
+
+Aplikasi menyediakan fitur **Export Excel** untuk mengubah daftar ide menjadi file `.xlsx`.
+
+Data yang diekspor meliputi:
+
+| Data        | Keterangan                  |
+| ----------- | --------------------------- |
+| Judul       | Judul ide                   |
+| Tipe        | Game, Website, atau Lainnya |
+| Status      | Selesai atau Belum Selesai  |
+| Tag         | Tag yang digunakan          |
+| Deskripsi   | Penjelasan ide              |
+| Dibuat Pada | Tanggal pembuatan           |
+
+Fitur Excel menggunakan pustaka **SheetJS** yang dimuat melalui CDN.
+
+---
+
+## 🖨️ Cetak / Simpan sebagai PDF
+
+Fitur **Cetak PDF** menggunakan sistem print bawaan browser.
+
+Pengguna dapat:
+
+1. Klik **Cetak PDF**
+2. Membuka dialog cetak browser
+3. Memilih **Save as PDF / Simpan sebagai PDF**
+4. Menentukan lokasi penyimpanan
+
+Data yang dicetak mengikuti hasil pencarian, filter, dan pengurutan yang sedang digunakan.
+
+---
+
+## 🌙 Mode Tampilan
+
+Tersedia dua pilihan tema:
+
+* ☀️ Mode Terang
+* 🌙 Mode Gelap
+
+Pengaturan tema disimpan secara otomatis di browser sehingga pilihan pengguna tetap tersimpan.
+
+---
+
+## 🌸 Animasi
+
+Ketika sebuah ide ditandai sebagai selesai, aplikasi memberikan efek visual:
+
+* 🟥 Stempel Jepang **完**
+* 🌸 Animasi kelopak bunga sakura
+* 💬 Notifikasi singkat
+
+Efek ini memberikan tanda visual bahwa sebuah ide telah berhasil dieksekusi.
+
+---
+
+## 🔐 Penyimpanan Data
+
+Semua data ide disimpan menggunakan:
+
+```text
+LocalStorage
+```
+
+Artinya, data tersimpan di browser yang digunakan.
+
+Tidak diperlukan:
+
+* ❌ Database
+* ❌ Backend
+* ❌ Akun pengguna
+* ❌ Server aplikasi
+
+Namun, karena data disimpan secara lokal, disarankan melakukan **Backup** secara berkala.
+
+Menghapus data situs/browser dapat menyebabkan data ide yang tersimpan di LocalStorage ikut terhapus.
+
+---
+
+## 🛠️ Teknologi
+
+Project ini dibuat menggunakan teknologi web dasar:
 
 * HTML5
 * CSS3
-* Vanilla JavaScript
+* JavaScript
 * LocalStorage API
 * File API
 * Blob API
 * Browser Print API
-* [SheetJS](https://sheetjs.com/) for Excel export
+* SheetJS
 
-No framework is required.
-
-No build process is required.
-
-No server is required.
+Tidak menggunakan framework frontend seperti React, Vue, atau Angular.
 
 ---
 
-## 🚀 Getting Started
-
-### Option 1: Open directly
-
-Download or clone the repository and open:
-
-```text
-idea-journal.html
-```
-
-in your web browser.
-
-### Option 2: Clone with Git
-
-```bash
-git clone https://github.com/YOUR_USERNAME/idea-journal.git
-cd idea-journal
-```
-
-Then open `idea-journal.html` in your browser.
-
----
-
-## 📁 Project Structure
+## 📦 Struktur Project
 
 ```text
 idea-journal/
@@ -134,227 +184,207 @@ idea-journal/
 └── README.md
 ```
 
-The application is intentionally contained inside a single HTML file.
-
-HTML, CSS, and JavaScript are all included in:
+Seluruh aplikasi berada di dalam:
 
 ```text
 idea-journal.html
 ```
 
----
-
-## 🔐 Privacy
-
-Your ideas are stored locally in your browser using **LocalStorage**.
-
-There is no application backend and no account system.
-
-This means your idea data remains on the browser/device where you use the application.
-
-### Important
-
-Clearing the browser's site data can remove your saved ideas.
-
-For additional protection, use the built-in **Backup** feature regularly and keep the generated JSON file somewhere safe.
+HTML, CSS, dan JavaScript berada dalam satu file sehingga project sangat mudah dipindahkan dan dimodifikasi.
 
 ---
 
-## 📦 Backup & Restore
+## 🚀 Cara Menjalankan
 
-### Backup
+Tidak diperlukan proses instalasi.
 
-Click:
+### 1. Clone Repository
 
-```text
-Backup
+```bash
+git clone https://github.com/USERNAME/idea-journal.git
 ```
 
-The application generates a JSON file containing your ideas and settings.
+### 2. Masuk ke Folder
 
-Example:
-
-```text
-backup-idea-journal-2026-08-31.json
+```bash
+cd idea-journal
 ```
 
-### Restore
+### 3. Buka File
 
-Click:
-
-```text
-Restore
-```
-
-and select a previously generated JSON backup.
-
-> Restoring a backup replaces the current idea collection.
-
----
-
-## 📊 Excel Export
-
-The **Export Excel** feature converts your current filtered idea collection into an `.xlsx` file.
-
-The exported spreadsheet contains:
-
-| Field       | Description             |
-| ----------- | ----------------------- |
-| Judul       | Idea title              |
-| Tipe        | Game, Website, or Other |
-| Status      | Completed or incomplete |
-| Tag         | Idea tags               |
-| Deskripsi   | Idea description        |
-| Dibuat Pada | Creation date           |
-
----
-
-## 🖨️ Export to PDF
-
-Use:
+Buka:
 
 ```text
-Cetak PDF
+idea-journal.html
 ```
 
-The browser's print dialog can then be used to:
+menggunakan browser.
 
-1. Select **Save as PDF**
-2. Choose the destination
-3. Save your idea journal
-
-The print layout automatically generates a table containing the currently filtered ideas.
+Selesai. 🎯
 
 ---
 
-## 🎯 Example Use Cases
+## 💡 Contoh Penggunaan
 
-Idea Journal can be used for:
+Idea Journal dapat digunakan untuk mencatat:
 
-* 🎮 Game concepts
-* 🌐 Website ideas
-* 💻 Software projects
-* 📱 App ideas
-* 🎨 Creative projects
-* 💡 Business ideas
-* 📚 Research ideas
-* 🧪 Experiment concepts
-* 📝 General brainstorming
+* 🎮 Konsep game
+* 🌐 Ide website
+* 💻 Ide aplikasi
+* 📱 Ide mobile app
+* 🧠 Ide software
+* 💼 Ide bisnis
+* 🎨 Ide proyek kreatif
+* 📚 Ide penelitian
+* 📝 Catatan brainstorming
 
----
+Contoh:
 
-## 🧩 Design Philosophy
+```text
+Judul:
+Game Survival di Pulau Terpencil
 
-The project follows a simple philosophy:
+Tipe:
+Game
 
-> **Capture the idea first. Organize it later. Execute the ones worth pursuing.**
+Tag:
+survival, crafting, open-world
 
-Instead of maintaining ideas in scattered notes, documents, or chat messages, Idea Journal provides a small dedicated workspace for keeping them in one place.
-
----
-
-## ⚡ Why Single File?
-
-This project intentionally uses a single HTML file.
-
-Advantages:
-
-* No npm installation
-* No framework
-* No build system
-* No backend
-* Easy to copy
-* Easy to modify
-* Easy to deploy
-* Can run offline for most features
-* Beginner-friendly source code
-
-Simply open the HTML file and start using it.
+Deskripsi:
+Game survival dengan sistem crafting,
+eksplorasi pulau, dan pengelolaan sumber daya.
+```
 
 ---
 
-## 🌐 Browser Compatibility
+## 🎯 Tujuan Project
 
-The application is designed for modern browsers that support:
+Project ini dibuat dengan konsep sederhana:
+
+```text
+CATAT
+  ↓
+ORGANISIR
+  ↓
+TINJAU
+  ↓
+EKSEKUSI
+```
+
+Ide yang hanya disimpan di kepala mudah hilang.
+
+Dengan mencatatnya, ide dapat dikembangkan menjadi konsep yang lebih jelas dan pada akhirnya menjadi proyek nyata.
+
+---
+
+## ⚡ Mengapa Dibuat dalam Satu File?
+
+Penggunaan satu file HTML membuat aplikasi:
+
+* ✅ Mudah digunakan
+* ✅ Mudah dipelajari
+* ✅ Mudah dimodifikasi
+* ✅ Tidak membutuhkan npm
+* ✅ Tidak membutuhkan build system
+* ✅ Tidak membutuhkan backend
+* ✅ Tidak membutuhkan database
+* ✅ Mudah dibagikan
+* ✅ Mudah di-host
+* ✅ Cocok untuk project kecil dan pribadi
+
+Cukup buka file HTML dan aplikasi langsung dapat digunakan.
+
+---
+
+## 🌐 Kompatibilitas Browser
+
+Aplikasi ditujukan untuk browser modern yang mendukung:
 
 * LocalStorage
-* ES6 JavaScript
+* JavaScript ES6
 * CSS Grid
 * CSS Variables
 * File API
 * Blob API
 * Browser Print API
 
-Recommended browsers:
+Browser yang direkomendasikan:
 
-* Chrome
+* Google Chrome
 * Chromium
-* Firefox
-* Edge
+* Mozilla Firefox
+* Microsoft Edge
 * Safari
 
 ---
 
-## 📌 Current Limitations
+## ⚠️ Keterbatasan
 
-* Data is stored only in the browser's LocalStorage.
-* There is no cloud synchronization.
-* There is no user authentication.
-* Excel export requires the SheetJS library loaded from CDN.
-* Clearing browser/site data can remove locally stored ideas.
+Saat ini aplikasi memiliki beberapa keterbatasan:
 
----
-
-## 🔮 Possible Future Improvements
-
-Potential features for future versions:
-
-* ☁️ Cloud synchronization
-* 🔐 Optional encrypted storage
-* 📱 PWA support
-* 📲 Installable mobile version
-* 📎 Image/file attachments
-* ⭐ Idea priority
-* 📌 Favorite ideas
-* 📅 Deadline management
-* 🗂️ Projects and folders
-* 📈 Advanced statistics
-* 🧠 Idea scoring system
-* 🔗 Related ideas
-* 📝 Markdown notes
-* 🌐 Offline-first improvements
-* 🔄 Import/export additional formats
+* Data hanya tersimpan di browser.
+* Belum memiliki sinkronisasi cloud.
+* Belum memiliki sistem akun pengguna.
+* Data dapat hilang jika data situs/browser dihapus.
+* Fitur Export Excel membutuhkan koneksi internet untuk memuat pustaka SheetJS dari CDN.
 
 ---
 
-## 📄 License
+## 🔮 Pengembangan Berikutnya
 
-Choose a license that matches how you want others to use the project.
+Beberapa fitur yang dapat ditambahkan pada versi berikutnya:
 
-For example:
+* ☁️ Sinkronisasi Cloud
+* 📱 Progressive Web App (PWA)
+* 🔐 Enkripsi data
+* ⭐ Sistem prioritas ide
+* ❤️ Favorit ide
+* 📅 Deadline
+* 📂 Folder dan proyek
+* 📈 Statistik yang lebih lengkap
+* 🧠 Sistem penilaian ide
+* 🔗 Relasi antaride
+* 📝 Editor Markdown
+* 📎 Lampiran gambar/file
+* 🔄 Sinkronisasi antarperangkat
+* 🌐 Dukungan offline yang lebih lengkap
+
+---
+
+## 📄 Lisensi
+
+Project ini dapat menggunakan:
 
 ```text
 MIT License
 ```
 
----
-
-## ⭐ Contributing
-
-Suggestions, improvements, bug reports, and pull requests are welcome.
-
-If you find the project useful, consider giving the repository a ⭐.
+Silakan tambahkan file `LICENSE` apabila ingin menggunakan lisensi MIT secara resmi.
 
 ---
 
-## 🌸 Project Name
+## 🤝 Kontribusi
 
-**縁 (En)** represents connection or relationship.
+Kontribusi, saran, laporan bug, dan pull request dipersilakan.
 
-In this project, it represents the connection between:
+Jika project ini bermanfaat, jangan lupa memberikan ⭐ pada repository.
+
+---
+
+## 🌸 Tentang Nama 縁
+
+**縁 (En)** adalah karakter Jepang yang berkaitan dengan hubungan, keterhubungan, atau ikatan.
+
+Dalam project ini, 縁 menggambarkan hubungan antara:
 
 ```text
-Idea → Organization → Execution
+Ide
+ ↓
+Catatan
+ ↓
+Pengembangan
+ ↓
+Eksekusi
 ```
 
-A small idea can become a project when it is captured, organized, and eventually executed.
+Sebuah ide kecil dapat menjadi sebuah proyek ketika dicatat, dikembangkan, dan akhirnya diwujudkan.
