@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>縁 · Idea Journal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<style>
+  :root{
+    --bg:#F4EEE1;
+    --bg-alt:#EAE1CB;
+    --card-bg:#FFFDF8;
+    --text:#2B2A26;
+    --text-soft:#78715F;
+    --indigo:#2A4B6D;
+    --indigo-deep:#1C344D;
+    --indigo-soft:#DCE6EE;
+    --sakura:#EFAAB6;
+    --sakura-deep:#D9788A;
+    --sakura-soft:#FBEBEE;
+    --vermillion:#C1432E;
+    --vermillion-soft:#F6E1DB;
+    --bamboo:#6E8B5D;
+    --bamboo-soft:#E4EBDD;
+    --border:#DED2B2;
+    --shadow: rgba(43,42,38,0.10);
+    --radius: 14px;
+  }
+  html[data-theme="dark"]{
+    --bg:#181920;
+    --bg-alt:#1F212A;
+    --card-bg:#232530;
+    --text:#EAE5D6;
+    --text-soft:#9C9686;
+    --indigo:#8EB2DA;
+    --indigo-deep:#6D97C4;
+    --indigo-soft:#293849;
+    --sakura:#EFAAB6;
+    --sakura-deep:#F0B9C4;
+    --sakura-soft:#33262A;
+    --vermillion:#E2604A;
+    --vermillion-soft:#3A2620;
+    --bamboo:#9CC086;
+    --bamboo-soft:#26301F;
+    --border:#34363F;
+    --shadow: rgba(0,0,0,0.45);
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:
+      radial-gradient(circle at 8px 8px, var(--bg-alt) 2px, transparent 2.2px) 0 0/34px 34px,
+      var(--bg);
+    color:var(--text);
+    font-family:'Zen Kaku Gothic New', 'Hiragino Sans', sans-serif;
+    transition:background .35s ease, color .35s ease;
+    min-height:100vh;
+  }
+  h1,h2,h3,.brand,.modal-title{font-family:'Shippori Mincho', serif;}
+  ::selection{ background:var(--sakura-soft); color:var(--text); }
+
+  /* ---------- layout ---------- */
+  .wrap{max-width:1100px;margin:0 auto;padding:28px 20px 80px;}
+  header.top{
+    display:flex;justify-content:space-between;align-items:flex-start;
+    gap:16px;flex-wrap:wrap;margin-bottom:22px;
+  }
+  .brand-block{display:flex;align-items:center;gap:14px;}
+  .brand-mark{
+    width:46px;height:46px;border-radius:50%;
+    background:var(--vermillion);color:#fff;
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Shippori Mincho',serif;font-size:22px;flex-shrink:0;
+    box-shadow:0 3px 10px var(--shadow);
+  }
+  .brand{font-size:30px;font-weight:800;margin:0;letter-spacing:.5px;}
+  .brand small{display:block;font-family:'Zen Kaku Gothic New',sans-serif;font-size:12.5px;color:var(--text-soft);font-weight:400;letter-spacing:1px;margin-top:2px;}
+
+  .theme-toggle{
+    display:flex;align-items:center;gap:8px;background:var(--card-bg);
+    border:1px solid var(--border);padding:6px 14px 6px 6px;border-radius:999px;
+    cursor:pointer;box-shadow:0 2px 6px var(--shadow);user-select:none;
+  }
+  .theme-toggle .knob{
+    width:30px;height:30px;border-radius:50%;background:var(--indigo);
+    color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px;
+    transition:transform .3s ease, background .3s ease;
+  }
+  .theme-toggle span{font-size:12.5px;color:var(--text-soft);}
+
+  /* stats */
+  .stats{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:20px;}
+  .stat-card{
+    background:var(--card-bg);border:1px solid var(--border);border-radius:var(--radius);
+    padding:12px 18px;min-width:120px;box-shadow:0 2px 8px var(--shadow);
+  }
+  .stat-card b{display:block;font-size:22px;font-family:'Shippori Mincho',serif;}
+  .stat-card span{font-size:11.5px;color:var(--text-soft);text-transform:uppercase;letter-spacing:.6px;}
+
+  /* toolbar */
+  .toolbar{
+    display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px;
+  }
+  .toolbar input[type="search"],
+  .toolbar select{
+    background:var(--card-bg);border:1px solid var(--border);color:var(--text);
+    padding:9px 12px;border-radius:10px;font-family:inherit;font-size:13.5px;
+  }
+  .toolbar input[type="search"]{flex:1 1 220px;}
+  .toolbar select{flex:0 0 auto;}
+  .toolbar input:focus,.toolbar select:focus,button:focus-visible,.chip-input input:focus{
+    outline:2px solid var(--indigo); outline-offset:1px;
+  }
+
+  .actionbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px;}
+  button{font-family:inherit;cursor:pointer;border:none;}
+  .btn{
+    display:inline-flex;align-items:center;gap:6px;
+    padding:9px 16px;border-radius:10px;font-size:13.5px;font-weight:500;
+    background:var(--card-bg);color:var(--text);border:1px solid var(--border);
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .btn:hover{transform:translateY(-1px);box-shadow:0 4px 10px var(--shadow);}
+  .btn:active{transform:translateY(0);}
+  .btn-primary{background:var(--indigo);color:#fff;border-color:var(--indigo-deep);}
+  .btn-danger{background:var(--vermillion-soft);color:var(--vermillion);border-color:var(--vermillion);}
+  .btn-ghost{background:transparent;}
+
+  /* card grid */
+  .grid{
+    display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));
+    gap:16px;margin-bottom:22px;
+  }
+  .card{
+    position:relative;background:var(--card-bg);border:1px solid var(--border);
+    border-radius:var(--radius);padding:16px 16px 14px;box-shadow:0 2px 10px var(--shadow);
+    display:flex;flex-direction:column;gap:10px;overflow:hidden;
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .card:hover{transform:translateY(-2px);box-shadow:0 8px 18px var(--shadow);}
+  .card.done{opacity:.82;}
+  .card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;}
+  .card-title{font-family:'Shippori Mincho',serif;font-size:17px;font-weight:600;margin:0;line-height:1.3;}
+  .card.done .card-title{text-decoration:line-through;text-decoration-color:var(--sakura-deep);}
+  .card-desc{font-size:13px;color:var(--text-soft);line-height:1.55;margin:0;
+    display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;}
+  .badge{
+    font-size:10.5px;padding:3px 9px;border-radius:999px;font-weight:700;letter-spacing:.4px;
+    text-transform:uppercase;white-space:nowrap;
+  }
+  .badge.game{background:var(--indigo-soft);color:var(--indigo-deep);}
+  .badge.website{background:var(--bamboo-soft);color:var(--bamboo);}
+  .badge.other{background:var(--sakura-soft);color:var(--sakura-deep);}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;}
+  .tag{font-size:11px;background:var(--bg-alt);color:var(--text-soft);padding:3px 9px;border-radius:999px;}
+  .card-foot{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:8px;border-top:1px dashed var(--border);}
+  .date{font-size:11px;color:var(--text-soft);}
+  .card-actions{display:flex;gap:6px;}
+  .icon-btn{
+    width:30px;height:30px;border-radius:8px;background:transparent;border:1px solid transparent;
+    display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--text-soft);
+  }
+  .icon-btn:hover{background:var(--bg-alt);color:var(--text);}
+
+  .check{
+    width:26px;height:26px;border-radius:50%;border:2px solid var(--indigo);
+    display:flex;align-items:center;justify-content:center;flex-shrink:0;
+    background:transparent;color:transparent;font-size:14px;transition:.2s ease;
+  }
+  .check.checked{background:var(--indigo);color:#fff;}
+  .check-row{display:flex;align-items:center;gap:10px;}
+  .check-label{font-size:12.5px;color:var(--text-soft);}
+
+  /* hanko stamp */
+  .hanko{
+    position:absolute;top:12px;right:12px;width:46px;height:46px;border-radius:8px;
+    border:2.5px solid var(--vermillion);color:var(--vermillion);
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Shippori Mincho',serif;font-size:19px;font-weight:800;
+    transform:scale(0) rotate(-18deg);opacity:0;pointer-events:none;
+  }
+  .hanko.show{opacity:.92;transform:scale(1) rotate(-8deg);}
+  .hanko.pop{animation:stampPop .55s cubic-bezier(.34,1.56,.64,1);}
+  @keyframes stampPop{
+    0%{transform:scale(0) rotate(-30deg);opacity:0;}
+    60%{transform:scale(1.25) rotate(-4deg);opacity:1;}
+    100%{transform:scale(1) rotate(-8deg);opacity:.92;}
+  }
+
+  .empty{
+    text-align:center;padding:60px 20px;color:var(--text-soft);
+    background:var(--card-bg);border:1px dashed var(--border);border-radius:var(--radius);
+  }
+  .empty b{display:block;font-family:'Shippori Mincho',serif;font-size:20px;color:var(--text);margin-bottom:6px;}
+
+  /* pagination */
+  .pagination{display:flex;justify-content:center;align-items:center;gap:6px;flex-wrap:wrap;}
+  .page-btn{
+    min-width:34px;height:34px;padding:0 8px;border-radius:8px;background:var(--card-bg);
+    border:1px solid var(--border);color:var(--text);font-size:13px;
+  }
+  .page-btn.active{background:var(--indigo);color:#fff;border-color:var(--indigo-deep);}
+  .page-btn:disabled{opacity:.4;cursor:not-allowed;}
+
+  /* modal */
+  .overlay{
+    position:fixed;inset:0;background:rgba(20,18,14,.45);backdrop-filter:blur(2px);
+    display:flex;align-items:center;justify-content:center;z-index:50;
+    opacity:0;pointer-events:none;transition:opacity .2s ease;
+  }
+  .overlay.show{opacity:1;pointer-events:auto;}
+  .modal{
+    background:var(--card-bg);border-radius:18px;padding:26px;width:92%;max-width:460px;
+    box-shadow:0 20px 50px rgba(0,0,0,.3);transform:translateY(14px) scale(.97);transition:transform .2s ease;
+    max-height:86vh;overflow-y:auto;border-top:4px solid var(--vermillion);
+  }
+  .overlay.show .modal{transform:translateY(0) scale(1);}
+  .modal-title{font-size:20px;margin:0 0 16px;}
+  .field{margin-bottom:14px;}
+  .field label{display:block;font-size:12.5px;color:var(--text-soft);margin-bottom:5px;}
+  .field input[type="text"],.field textarea,.field select{
+    width:100%;background:var(--bg-alt);border:1px solid var(--border);color:var(--text);
+    padding:9px 11px;border-radius:9px;font-family:inherit;font-size:13.5px;
+  }
+  .field textarea{min-height:70px;resize:vertical;}
+  .modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px;}
+
+  /* toast */
+  .toast{
+    position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);
+    background:var(--indigo);color:#fff;padding:11px 20px;border-radius:999px;font-size:13.5px;
+    box-shadow:0 8px 24px var(--shadow);opacity:0;pointer-events:none;transition:.25s ease;z-index:80;
+  }
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+  /* celebration petals */
+  #petalLayer{position:fixed;inset:0;pointer-events:none;z-index:99;overflow:hidden;}
+  .petal{
+    position:absolute;width:11px;height:15px;background:linear-gradient(135deg,var(--sakura),var(--sakura-deep));
+    border-radius:0 100% 0 100%;
+    animation-name:petalFall;animation-timing-function:ease-in;animation-fill-mode:forwards;
+  }
+  @keyframes petalFall{
+    to{ transform:translate(var(--dx),var(--dy)) rotate(var(--rot)); opacity:0; }
+  }
+
+  footer.credit{text-align:center;color:var(--text-soft);font-size:11.5px;margin-top:10px;}
+
+  /* print */
+  .print-area{display:none;}
+  @media print{
+    body *{visibility:hidden;}
+    .print-area,.print-area *{visibility:visible;}
+    .print-area{position:absolute;top:0;left:0;width:100%;display:block;color:#1a1a1a;background:#fff;padding:20px;}
+    .print-area h1{font-family:serif;font-size:22px;margin-bottom:2px;}
+    .print-area .p-sub{font-size:11px;color:#555;margin-bottom:16px;}
+    .print-area table{width:100%;border-collapse:collapse;font-size:12px;}
+    .print-area th,.print-area td{border:1px solid #999;padding:6px 8px;text-align:left;vertical-align:top;}
+    .print-area th{background:#eee;}
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    .petal,.hanko.pop,.card,.btn{animation:none!important;transition:none!important;}
+  }
+  @media (max-width:560px){
+    .brand{font-size:24px;}
+    .actionbar,.toolbar{gap:8px;}
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="top">
+    <div class="brand-block">
+      <div class="brand-mark">縁</div>
+      <div>
+        <h1 class="brand">Idea Journal</h1>
+        <small>CATATAN IDE PROYEK GAME &amp; WEBSITE</small>
+      </div>
+    </div>
+    <div class="theme-toggle" id="themeToggle" role="button" tabindex="0" aria-label="Ganti tema terang/gelap">
+      <div class="knob" id="themeKnob">☀</div>
+      <span id="themeLabel">Terang</span>
+    </div>
+  </header>
+
+  <div class="stats">
+    <div class="stat-card"><b id="statTotal">0</b><span>Total Ide</span></div>
+    <div class="stat-card"><b id="statDone">0</b><span>Selesai</span></div>
+    <div class="stat-card"><b id="statTodo">0</b><span>Belum</span></div>
+    <div class="stat-card"><b id="statPercent">0%</b><span>Progres</span></div>
+  </div>
+
+  <div class="toolbar">
+    <input type="search" id="searchInput" placeholder="🔍 Cari judul atau deskripsi...">
+    <select id="filterType">
+      <option value="all">Semua Tipe</option>
+      <option value="game">Game</option>
+      <option value="website">Website</option>
+      <option value="other">Lainnya</option>
+    </select>
+    <select id="filterStatus">
+      <option value="all">Semua Status</option>
+      <option value="todo">Belum Selesai</option>
+      <option value="done">Selesai</option>
+    </select>
+    <select id="filterTag">
+      <option value="all">Semua Tag</option>
+    </select>
+    <select id="sortBy">
+      <option value="newest">Terbaru</option>
+      <option value="oldest">Terlama</option>
+      <option value="az">Judul A-Z</option>
+      <option value="za">Judul Z-A</option>
+      <option value="status">Status</option>
+    </select>
+  </div>
+
+  <div class="actionbar">
+    <button class="btn btn-primary" id="btnAdd">＋ Tambah Ide</button>
+    <button class="btn" id="btnBackup">⭳ Backup</button>
+    <button class="btn" id="btnRestore">⭱ Restore</button>
+    <input type="file" id="restoreFile" accept="application/json" hidden>
+    <button class="btn" id="btnPrint">🖨 Cetak PDF</button>
+    <button class="btn" id="btnExcel">📊 Export Excel</button>
+    <button class="btn btn-danger" id="btnReset">⟲ Reset Semua Data</button>
+  </div>
+
+  <div class="grid" id="grid"></div>
+  <div class="pagination" id="pagination"></div>
+
+  <footer class="credit">縁 Idea Journal — data tersimpan otomatis di peramban ini (localStorage).</footer>
+</div>
+
+<!-- Modal -->
+<div class="overlay" id="overlay">
+  <div class="modal">
+    <h2 class="modal-title" id="modalTitle">Tambah Ide</h2>
+    <form id="ideaForm">
+      <div class="field">
+        <label for="fTitle">Judul Ide</label>
+        <input type="text" id="fTitle" required maxlength="80" placeholder="Contoh: Game puzzle bertema musim gugur">
+      </div>
+      <div class="field">
+        <label for="fType">Tipe Proyek</label>
+        <select id="fType">
+          <option value="game">Game</option>
+          <option value="website">Website</option>
+          <option value="other">Lainnya</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="fDesc">Deskripsi</label>
+        <textarea id="fDesc" maxlength="400" placeholder="Detail singkat idenya..."></textarea>
+      </div>
+      <div class="field">
+        <label for="fTags">Tag (pisahkan dengan koma)</label>
+        <input type="text" id="fTags" placeholder="ui, mekanik, prioritas-tinggi">
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" id="btnCancel">Batal</button>
+        <button type="submit" class="btn btn-primary">Simpan</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<div id="petalLayer"></div>
+<div class="print-area" id="printArea"></div>
+
+<script>
+(function(){
+  const STORAGE_KEY = 'ij_ideas_v1';
+  const SETTINGS_KEY = 'ij_settings_v1';
+  const PAGE_SIZE = 6;
+
+  let ideas = [];
+  let settings = { theme: 'light' };
+  let state = { page:1, search:'', type:'all', status:'all', tag:'all', sort:'newest', editingId:null };
+
+  const el = (id) => document.getElementById(id);
+  const grid = el('grid');
+
+  function uid(){ return 'id_' + Date.now().toString(36) + Math.random().toString(36).slice(2,8); }
+
+  function loadData(){
+    try{ ideas = JSON.parse(localStorage.getItem(STORAGE_KEY)) || []; }catch(e){ ideas = []; }
+    try{ settings = Object.assign({theme:'light'}, JSON.parse(localStorage.getItem(SETTINGS_KEY)) || {}); }catch(e){}
+  }
+  function saveIdeas(){ localStorage.setItem(STORAGE_KEY, JSON.stringify(ideas)); }
+  function saveSettings(){ localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings)); }
+
+  function applyTheme(){
+    document.documentElement.setAttribute('data-theme', settings.theme);
+    el('themeKnob').textContent = settings.theme === 'dark' ? '🌙' : '☀';
+    el('themeLabel').textContent = settings.theme === 'dark' ? 'Gelap' : 'Terang';
+  }
+
+  function toast(msg){
+    const t = el('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(t._timer);
+    t._timer = setTimeout(()=> t.classList.remove('show'), 2200);
+  }
+
+  /* ---------- filtering / sorting ---------- */
+  function getFilteredSorted(){
+    let list = ideas.slice();
+    const q = state.search.trim().toLowerCase();
+    if(q) list = list.filter(i => (i.title+' '+i.desc).toLowerCase().includes(q));
+    if(state.type !== 'all') list = list.filter(i => i.type === state.type);
+    if(state.status !== 'all') list = list.filter(i => i.status === state.status);
+    if(state.tag !== 'all') list = list.filter(i => i.tags.includes(state.tag));
+
+    switch(state.sort){
+      case 'oldest': list.sort((a,b)=> a.createdAt - b.createdAt); break;
+      case 'az': list.sort((a,b)=> a.title.localeCompare(b.title)); break;
+      case 'za': list.sort((a,b)=> b.title.localeCompare(a.title)); break;
+      case 'status': list.sort((a,b)=> (a.status==='done'?1:0) - (b.status==='done'?1:0)); break;
+      default: list.sort((a,b)=> b.createdAt - a.createdAt);
+    }
+    return list;
+  }
+
+  function updateTagOptions(){
+    const sel = el('filterTag');
+    const current = sel.value;
+    const tagSet = new Set();
+    ideas.forEach(i => i.tags.forEach(t => tagSet.add(t)));
+    const tags = Array.from(tagSet).sort();
+    sel.innerHTML = '<option value="all">Semua Tag</option>' + tags.map(t=>`<option value="${escapeHtml(t)}">${escapeHtml(t)}</option>`).join('');
+    if(tags.includes(current)) sel.value = current;
+  }
+
+  function updateStats(){
+    const total = ideas.length;
+    const done = ideas.filter(i=>i.status==='done').length;
+    el('statTotal').textContent = total;
+    el('statDone').textContent = done;
+    el('statTodo').textContent = total - done;
+    el('statPercent').textContent = total ? Math.round(done/total*100)+'%' : '0%';
+  }
+
+  function badgeLabel(type){
+    return type === 'game' ? 'Game' : type === 'website' ? 'Website' : 'Lainnya';
+  }
+
+  function fmtDate(ts){
+    const d = new Date(ts);
+    return d.toLocaleDateString('id-ID', { day:'numeric', month:'short', year:'numeric' });
+  }
+
+  function escapeHtml(s){
+    return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  }
+
+  /* ---------- render ---------- */
+  function render(){
+    updateTagOptions();
+    updateStats();
+    const list = getFilteredSorted();
+    const totalPages = Math.max(1, Math.ceil(list.length / PAGE_SIZE));
+    if(state.page > totalPages) state.page = totalPages;
+    const startIdx = (state.page-1) * PAGE_SIZE;
+    const pageItems = list.slice(startIdx, startIdx + PAGE_SIZE);
+
+    if(list.length === 0){
+      grid.innerHTML = `<div class="empty" style="grid-column:1/-1">
+        <b>まだ何もありません</b>
+        Belum ada ide yang cocok. Coba ubah filter, atau tambahkan ide baru.
+      </div>`;
+    } else {
+      grid.innerHTML = pageItems.map(cardHtml).join('');
+    }
+    renderPagination(totalPages);
+    attachCardEvents();
+  }
+
+  function cardHtml(idea){
+    const done = idea.status === 'done';
+    return `
+    <div class="card ${done?'done':''}" data-id="${idea.id}">
+      <div class="hanko ${done?'show':''}" data-hanko>完</div>
+      <div class="card-head">
+        <h3 class="card-title">${escapeHtml(idea.title)}</h3>
+        <span class="badge ${idea.type}">${badgeLabel(idea.type)}</span>
+      </div>
+      ${idea.desc ? `<p class="card-desc">${escapeHtml(idea.desc)}</p>` : ''}
+      ${idea.tags.length ? `<div class="tags">${idea.tags.map(t=>`<span class="tag">#${escapeHtml(t)}</span>`).join('')}</div>` : ''}
+      <div class="check-row">
+        <button class="check ${done?'checked':''}" data-toggle aria-label="Tandai selesai">${done?'✓':''}</button>
+        <span class="check-label">${done?'Sudah dieksekusi':'Belum dieksekusi'}</span>
+      </div>
+      <div class="card-foot">
+        <span class="date">${fmtDate(idea.createdAt)}</span>
+        <div class="card-actions">
+          <button class="icon-btn" data-edit aria-label="Edit">✎</button>
+          <button class="icon-btn" data-delete aria-label="Hapus">🗑</button>
+        </div>
+      </div>
+    </div>`;
+  }
+
+  function renderPagination(totalPages){
+    const p = el('pagination');
+    if(totalPages <= 1){ p.innerHTML=''; return; }
+    let html = `<button class="page-btn" data-page="${state.page-1}" ${state.page===1?'disabled':''}>‹</button>`;
+    for(let i=1;i<=totalPages;i++){
+      html += `<button class="page-btn ${i===state.page?'active':''}" data-page="${i}">${i}</button>`;
+    }
+    html += `<button class="page-btn" data-page="${state.page+1}" ${state.page===totalPages?'disabled':''}>›</button>`;
+    p.innerHTML = html;
+    p.querySelectorAll('[data-page]').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        const pg = parseInt(btn.dataset.page,10);
+        if(pg>=1 && pg<=totalPages){ state.page = pg; render(); }
+      });
+    });
+  }
+
+  function attachCardEvents(){
+    grid.querySelectorAll('.card').forEach(card=>{
+      const id = card.dataset.id;
+      card.querySelector('[data-toggle]').addEventListener('click', (e)=> toggleStatus(id, e.currentTarget));
+      card.querySelector('[data-edit]').addEventListener('click', ()=> openModal(id));
+      card.querySelector('[data-delete]').addEventListener('click', ()=> deleteIdea(id));
+    });
+  }
+
+  /* ---------- CRUD ---------- */
+  function toggleStatus(id, btnEl){
+    const idea = ideas.find(i=>i.id===id);
+    if(!idea) return;
+    idea.status = idea.status === 'done' ? 'todo' : 'done';
+    saveIdeas();
+    render();
+    if(idea.status === 'done'){
+      const card = grid.querySelector(`.card[data-id="${id}"]`);
+      if(card){
+        const hanko = card.querySelector('[data-hanko]');
+        hanko.classList.add('pop');
+        setTimeout(()=>hanko.classList.remove('pop'), 600);
+      }
+      celebrate(btnEl);
+      toast('Selesai! Ide "'+idea.title+'" sudah dieksekusi 🌸');
+    }
+  }
+
+  function deleteIdea(id){
+    const idea = ideas.find(i=>i.id===id);
+    if(!idea) return;
+    if(!confirm('Hapus ide "'+idea.title+'"? Tindakan ini tidak bisa dibatalkan.')) return;
+    ideas = ideas.filter(i=>i.id!==id);
+    saveIdeas();
+    render();
+    toast('Ide dihapus.');
+  }
+
+  function openModal(id){
+    state.editingId = id || null;
+    const idea = id ? ideas.find(i=>i.id===id) : null;
+    el('modalTitle').textContent = idea ? 'Edit Ide' : 'Tambah Ide';
+    el('fTitle').value = idea ? idea.title : '';
+    el('fType').value = idea ? idea.type : 'game';
+    el('fDesc').value = idea ? idea.desc : '';
+    el('fTags').value = idea ? idea.tags.join(', ') : '';
+    el('overlay').classList.add('show');
+    setTimeout(()=> el('fTitle').focus(), 50);
+  }
+  function closeModal(){
+    el('overlay').classList.remove('show');
+    state.editingId = null;
+    el('ideaForm').reset();
+  }
+
+  el('ideaForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    const title = el('fTitle').value.trim();
+    if(!title) return;
+    const type = el('fType').value;
+    const desc = el('fDesc').value.trim();
+    const tags = el('fTags').value.split(',').map(t=>t.trim()).filter(Boolean);
+
+    if(state.editingId){
+      const idea = ideas.find(i=>i.id===state.editingId);
+      Object.assign(idea, { title, type, desc, tags });
+      toast('Perubahan disimpan.');
+    } else {
+      ideas.push({ id:uid(), title, type, desc, tags, status:'todo', createdAt:Date.now() });
+      toast('Ide baru ditambahkan.');
+    }
+    saveIdeas();
+    closeModal();
+    render();
+  });
+
+  el('btnAdd').addEventListener('click', ()=> openModal());
+  el('btnCancel').addEventListener('click', closeModal);
+  el('overlay').addEventListener('click', (e)=>{ if(e.target.id==='overlay') closeModal(); });
+  document.addEventListener('keydown', (e)=>{ if(e.key==='Escape') closeModal(); });
+
+  /* ---------- filters/search/sort ---------- */
+  el('searchInput').addEventListener('input', (e)=>{ state.search = e.target.value; state.page=1; render(); });
+  el('filterType').addEventListener('change', (e)=>{ state.type = e.target.value; state.page=1; render(); });
+  el('filterStatus').addEventListener('change', (e)=>{ state.status = e.target.value; state.page=1; render(); });
+  el('filterTag').addEventListener('change', (e)=>{ state.tag = e.target.value; state.page=1; render(); });
+  el('sortBy').addEventListener('change', (e)=>{ state.sort = e.target.value; render(); });
+
+  /* ---------- theme ---------- */
+  function toggleTheme(){
+    settings.theme = settings.theme === 'dark' ? 'light' : 'dark';
+    saveSettings();
+    applyTheme();
+  }
+  el('themeToggle').addEventListener('click', toggleTheme);
+  el('themeToggle').addEventListener('keydown', (e)=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); toggleTheme(); } });
+
+  /* ---------- backup / restore / reset ---------- */
+  el('btnBackup').addEventListener('click', ()=>{
+    const payload = { ideas, settings, exportedAt: new Date().toISOString() };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type:'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'backup-idea-journal-' + new Date().toISOString().slice(0,10) + '.json';
+    a.click();
+    URL.revokeObjectURL(a.href);
+    toast('Backup berhasil diunduh.');
+  });
+
+  el('btnRestore').addEventListener('click', ()=> el('restoreFile').click());
+  el('restoreFile').addEventListener('change', (e)=>{
+    const file = e.target.files[0];
+    if(!file) return;
+    const reader = new FileReader();
+    reader.onload = function(evt){
+      try{
+        const data = JSON.parse(evt.target.result);
+        if(!Array.isArray(data.ideas)) throw new Error('format tidak valid');
+        if(!confirm('Restore akan menimpa semua data ide saat ini dengan isi backup. Lanjutkan?')) return;
+        ideas = data.ideas;
+        settings = Object.assign({theme:'light'}, data.settings || {});
+        saveIdeas(); saveSettings(); applyTheme();
+        state.page = 1;
+        render();
+        toast('Data berhasil dipulihkan.');
+      }catch(err){
+        alert('Gagal membaca file backup. Pastikan file JSON valid hasil dari fitur Backup.');
+      }
+    };
+    reader.readAsText(file);
+    e.target.value = '';
+  });
+
+  el('btnReset').addEventListener('click', ()=>{
+    if(!confirm('Ini akan menghapus SEMUA ide dan pengaturan secara permanen. Yakin ingin melanjutkan?')) return;
+    if(!confirm('Konfirmasi sekali lagi: hapus semua data sekarang?')) return;
+    localStorage.removeItem(STORAGE_KEY);
+    localStorage.removeItem(SETTINGS_KEY);
+    ideas = [];
+    settings = { theme:'light' };
+    applyTheme();
+    state = { page:1, search:'', type:'all', status:'all', tag:'all', sort:'newest', editingId:null };
+    el('searchInput').value=''; el('filterType').value='all'; el('filterStatus').value='all'; el('sortBy').value='newest';
+    render();
+    toast('Semua data telah direset.');
+  });
+
+  /* ---------- print ---------- */
+  function buildPrintArea(){
+    const list = getFilteredSorted();
+    const rows = list.map(i => `
+      <tr>
+        <td>${i.status==='done' ? '✔' : '—'}</td>
+        <td>${escapeHtml(i.title)}</td>
+        <td>${badgeLabel(i.type)}</td>
+        <td>${escapeHtml(i.tags.join(', '))}</td>
+        <td>${escapeHtml(i.desc || '')}</td>
+        <td>${fmtDate(i.createdAt)}</td>
+      </tr>`).join('');
+    el('printArea').innerHTML = `
+      <h1>縁 Idea Journal</h1>
+      <div class="p-sub">Dicetak pada ${new Date().toLocaleString('id-ID')} — ${list.length} ide</div>
+      <table>
+        <thead><tr><th>Status</th><th>Judul</th><th>Tipe</th><th>Tag</th><th>Deskripsi</th><th>Dibuat</th></tr></thead>
+        <tbody>${rows}</tbody>
+      </table>`;
+  }
+  el('btnPrint').addEventListener('click', ()=>{ buildPrintArea(); window.print(); });
+
+  /* ---------- excel export ---------- */
+  el('btnExcel').addEventListener('click', ()=>{
+    if(typeof XLSX === 'undefined'){
+      alert('Fitur export Excel memerlukan koneksi internet untuk memuat pustaka SheetJS. Coba lagi saat online.');
+      return;
+    }
+    const list = getFilteredSorted();
+    const rows = list.map(i => ({
+      Judul: i.title,
+      Tipe: badgeLabel(i.type),
+      Status: i.status==='done' ? 'Selesai' : 'Belum Selesai',
+      Tag: i.tags.join(', '),
+      Deskripsi: i.desc,
+      'Dibuat Pada': fmtDate(i.createdAt)
+    }));
+    const ws = XLSX.utils.json_to_sheet(rows);
+    ws['!cols'] = [{wch:28},{wch:10},{wch:14},{wch:24},{wch:40},{wch:14}];
+    const wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, ws, 'Idea Journal');
+    XLSX.writeFile(wb, 'idea-journal-' + new Date().toISOString().slice(0,10) + '.xlsx');
+    toast('Export Excel berhasil.');
+  });
+
+  /* ---------- celebration ---------- */
+  function celebrate(originEl){
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(reduce) return;
+    const layer = el('petalLayer');
+    const rect = originEl ? originEl.getBoundingClientRect() : { left: window.innerWidth/2, top: window.innerHeight/2, width:0, height:0 };
+    const originX = rect.left + rect.width/2;
+    const originY = rect.top + rect.height/2;
+    const count = 20;
+    for(let i=0;i<count;i++){
+      const p = document.createElement('div');
+      p.className = 'petal';
+      const angle = (Math.random() * Math.PI) + Math.PI; // upward-ish spread
+      const dist = 120 + Math.random()*220;
+      const dx = Math.cos(angle) * dist;
+      const dy = Math.sin(angle) * dist * -1 + 180; // arc then fall
+      const rot = (Math.random()*720 - 360) + 'deg';
+      const dur = 1.6 + Math.random()*1.4;
+      p.style.left = originX + 'px';
+      p.style.top = originY + 'px';
+      p.style.setProperty('--dx', dx + 'px');
+      p.style.setProperty('--dy', dy + 'px');
+      p.style.setProperty('--rot', rot);
+      p.style.animationDuration = dur + 's';
+      layer.appendChild(p);
+      setTimeout(()=> p.remove(), dur*1000 + 100);
+    }
+  }
+
+  /* ---------- init ---------- */
+  loadData();
+  applyTheme();
+  render();
+})();
+</script>
+</body>
+</html>
